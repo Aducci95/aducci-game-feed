@@ -6,7 +6,8 @@ Portal de noticias de videojuegos que se actualiza solo cada 30 minutos en GitHu
 
 - `fuentes.json`: lista de medios (nombre, idioma, color, feed RSS) y cuántas noticias coger de cada uno.
 - `recoger.py`: lee los feeds y genera `web/noticias.json` (portada) y `web/a/<id>.json` (artículo completo de cada noticia, con imágenes y vídeos). El texto sale del feed si el medio lo incluye; si no, se extrae de la página con trafilatura.
-- `web/`: la página que se ve en el móvil. Al tocar una noticia se lee dentro del portal.
+- `clasificar.py`: separa las noticias de videojuegos de las de otros temas (cine y series, música, libros y cómics, tecnología) mirando el titular, las categorías del medio y la URL. Para afinarlo, añade o quita palabras de sus listas.
+- `web/`: la página que se ve en el móvil. Al tocar una noticia se lee dentro del portal; las noticias en inglés tienen un botón para traducirlas al español (traductor de Google).
 - `.github/workflows/actualizar.yml`: tarea de GitHub que ejecuta `recoger.py` cada 30 min y publica la web. Guarda los artículos ya descargados para no volver a pedirlos.
 
 ## Ponerlo en marcha (una sola vez)

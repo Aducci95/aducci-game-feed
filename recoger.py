@@ -23,6 +23,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
+from clasificar import clasificar
+
 try:
     import trafilatura
 except ImportError:  # sin trafilatura solo se usa el texto del feed
@@ -141,6 +143,7 @@ def parsear(xml_bytes):
                 "fecha": fecha_iso(texto(it.find("pubDate")) or texto(it.find("dc:date", NS))),
                 "imagen": buscar_imagen(it, desc, cont),
                 "_desc": desc, "_cont": cont,
+                "_cats": [c.text.strip() for c in it.findall("category") if c.text],
             })
     else:  # Atom
         for it in raiz.findall("atom:entry", NS):
@@ -157,6 +160,7 @@ def parsear(xml_bytes):
                 "fecha": fecha_iso(texto(it.find("atom:published", NS)) or texto(it.find("atom:updated", NS))),
                 "imagen": buscar_imagen(it, resumen, contenido),
                 "_desc": resumen, "_cont": contenido,
+                "_cats": [c.get("term", "") for c in it.findall("atom:category", NS) if c.get("term")],
             })
     return [i for i in items if i["titulo"] and i["enlace"]]
 
@@ -393,6 +397,7 @@ def recoger_fuente(f, por_medio):
             i["fuente"] = f["id"]
             i["id"] = id_de(i["enlace"])
             i["resumen"] = recortar(solo_texto(i["_desc"] or i["_cont"]))
+            i["seccion"], i["tema"] = clasificar(i["titulo"], i["_cats"], i["enlace"])
         print(f"OK    {f['nombre']}: {len(items)} noticias")
         return items, True
     except Exception as e:  # un medio caído no debe tumbar el resto
@@ -431,7 +436,9 @@ def main():
             ruta.unlink()
 
     noticias.sort(key=lambda i: i["fecha"] or "", reverse=True)
-    portada = [{k: n.get(k) for k in ("id", "titulo", "fecha", "resumen", "imagen", "fuente")} for n in noticias]
+    portada = [{k: n.get(k) for k in ("id", "titulo", "fecha", "resumen", "imagen", "fuente", "seccion", "tema")}
+               for n in noticias]
+    print("Secciones:", {s: sum(n["seccion"] == s for n in portada) for s in ("videojuegos", "otros")})
     (WEB / "noticias.json").write_text(json.dumps({
         "actualizado": datetime.now(timezone.utc).isoformat(),
         "fuentes": fuentes,

@@ -1,1 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#7c5cff"/><path fill="#fff" d="M150 190h212a70 70 0 0 1 68 86l-18 74a40 40 0 0 1-68 16l-34-40H202l-34 40a40 40 0 0 1-68-16l-18-74a70 70 0 0 1 68-86z"/><g fill="#7c5cff"><rect x="160" y="245" width="70" height="22" rx="6"/><rect x="184" y="221" width="22" height="70" rx="6"/><circle cx="330" cy="236" r="15"/><circle cx="362" cy="268" r="15"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="fondo" cx="50%" cy="45%" r="70%">
+      <stop offset="0" stop-color="#2a1645"/><stop offset="1" stop-color="#0d0a14"/>
+    </radialGradient>
+    <filter id="brillo" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10" result="b1"/><feGaussianBlur stdDeviation="22" result="b2"/>
+      <feMerge><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#fondo)"/>
+  <g filter="url(#brillo)" fill="none" stroke="#a855f7" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M160 160h192a96 96 0 0 1 94 116l-21 96a53 53 0 0 1-92 23l-39-44h-76l-39 44a53 53 0 0 1-92-23l-21-96a96 96 0 0 1 94-116z"/>
+    <path d="M171 224v74M134 261h74"/>
+  </g>
+  <g fill="none" stroke="#f3e8ff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M160 160h192a96 96 0 0 1 94 116l-21 96a53 53 0 0 1-92 23l-39-44h-76l-39 44a53 53 0 0 1-92-23l-21-96a96 96 0 0 1 94-116z"/>
+    <path d="M171 224v74M134 261h74"/>
+  </g>
+  <circle cx="331" cy="240" r="15" fill="#f3e8ff"/><circle cx="373" cy="282" r="15" fill="#f3e8ff"/>
+</svg>

@@ -3,16 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f1117">
+<meta name="theme-color" content="#0d0a14">
 <meta name="robots" content="noindex, nofollow">
 <title>Aducci Game Feed</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icono.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0f1117; --panel: #181b24; --panel2: #20242f; --txt: #e9ecf2; --sub: #9aa3b5;
-    --acento: #7c5cff; --radio: 14px; --borde: #262a36;
+    --bg: #0d0a14; --panel: #17131f; --panel2: #201a2b; --txt: #ece8f4; --sub: #a39cb3;
+    --acento: #a855f7; --neon: #c084fc; --radio: 14px; --borde: #2a2337;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--txt);
@@ -21,33 +24,49 @@
   button { font: inherit; }
   [hidden] { display: none !important; }
 
-  header { position: sticky; top: 0; z-index: 10; background: rgba(15,17,23,.92);
-    backdrop-filter: blur(10px); padding: calc(10px + env(safe-area-inset-top)) 14px 8px;
+  header { position: sticky; top: 0; z-index: 10; background: rgba(13,10,20,.92);
+    backdrop-filter: blur(10px); padding: calc(10px + env(safe-area-inset-top)) 14px 0;
     border-bottom: 1px solid var(--borde); }
   .fila { display: flex; align-items: center; gap: 10px; }
-  h1 { font-size: 1.25rem; margin: 0; flex: 1; letter-spacing: -.01em; }
-  h1 span { color: var(--acento); }
-  #actualizado { font-size: .75rem; color: var(--sub); }
-  #buscar { width: 100%; margin-top: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid #2c3140;
-    background: var(--panel); color: var(--txt); font-size: 1rem; outline: none; }
-  #buscar:focus { border-color: var(--acento); }
 
-  #idiomas { display: flex; margin-top: 10px; background: var(--panel); border: 1px solid #2c3140; border-radius: 10px; padding: 3px; }
+  /* ---- logo neón ---- */
+  .logo { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+  .logo svg { width: 38px; height: 38px; flex: none; filter: drop-shadow(0 0 3px #a855f7) drop-shadow(0 0 8px rgba(168,85,247,.55)); }
+  .logo-texto { display: flex; flex-direction: column; line-height: 1; }
+  .logo-nombre { font-family: Orbitron, system-ui, sans-serif; font-weight: 800; font-size: 1.32rem; letter-spacing: .06em;
+    color: #f5ecff; text-shadow: 0 0 2px #fff, 0 0 6px #c084fc, 0 0 14px #a855f7, 0 0 26px rgba(147,51,234,.6); }
+  .logo-sub { font-family: Orbitron, system-ui, sans-serif; font-weight: 600; font-size: .6rem; letter-spacing: .42em;
+    color: var(--neon); margin-top: 5px; text-shadow: 0 0 6px rgba(168,85,247,.8); }
+  #actualizado { font-size: .72rem; color: var(--sub); text-align: right; }
+
+  #buscar { width: 100%; margin-top: 12px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--borde);
+    background: var(--panel); color: var(--txt); font-size: 1rem; outline: none; }
+  #buscar:focus { border-color: var(--acento); box-shadow: 0 0 0 1px var(--acento), 0 0 12px rgba(168,85,247,.35); }
+
+  #idiomas { display: flex; margin-top: 10px; background: var(--panel); border: 1px solid var(--borde); border-radius: 10px; padding: 3px; }
   #idiomas button { flex: 1; border: 0; background: none; color: var(--sub); padding: 6px; border-radius: 8px; font-size: .85rem; cursor: pointer; }
   #idiomas button[aria-pressed="true"] { background: var(--panel2); color: var(--txt); font-weight: 600; }
 
-  #chips { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0 2px; scrollbar-width: none; }
+  #chips { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0 10px; scrollbar-width: none; }
   #chips::-webkit-scrollbar { display: none; }
-  .chip { flex: none; padding: 6px 12px; border-radius: 999px; border: 1px solid #2c3140; background: var(--panel);
+  .chip { flex: none; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--borde); background: var(--panel);
     color: var(--sub); font-size: .85rem; cursor: pointer; }
   .chip[aria-pressed="true"] { background: var(--c, var(--acento)); border-color: var(--c, var(--acento)); color: #fff; }
+
+  /* ---- pestañas de sección ---- */
+  #secciones { display: flex; margin: 8px -14px 0; border-top: 1px solid var(--borde); }
+  #secciones button { flex: 1; border: 0; background: none; color: var(--sub); padding: 11px 6px 10px; cursor: pointer;
+    font-size: .9rem; font-weight: 600; border-bottom: 2px solid transparent; }
+  #secciones button[aria-selected="true"] { color: #f5ecff; border-bottom-color: var(--acento);
+    text-shadow: 0 0 8px rgba(192,132,252,.6); box-shadow: inset 0 -8px 12px -10px rgba(168,85,247,.8); }
+  #secciones .n { font-size: .72rem; font-weight: 500; color: var(--sub); margin-left: 4px; }
 
   main { padding: 12px 14px calc(24px + env(safe-area-inset-bottom)); max-width: 900px; margin: 0 auto; }
   #lista { display: grid; gap: 12px; }
   @media (min-width: 700px) { #lista { grid-template-columns: 1fr 1fr; } .noticia.grande { grid-column: 1 / -1; } }
 
   .noticia { display: flex; gap: 12px; background: var(--panel); border-radius: var(--radio); overflow: hidden;
-    padding: 10px; border: 1px solid #232733; }
+    padding: 10px; border: 1px solid var(--borde); }
   .noticia:active { background: var(--panel2); }
   .noticia > img, .noticia .sinimg { width: 96px; height: 96px; flex: none; object-fit: cover; border-radius: 10px; background: var(--panel2); }
   .noticia .cuerpo { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
@@ -56,7 +75,8 @@
   .noticia p { margin: 0; font-size: .85rem; color: var(--sub); display: none; }
   .meta { font-size: .75rem; color: var(--sub); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
   .medio { font-weight: 600; color: var(--c); }
-  .idioma { font-size: .65rem; font-weight: 700; border: 1px solid #39405a; border-radius: 4px; padding: 0 4px; }
+  .idioma { font-size: .65rem; font-weight: 700; border: 1px solid #3d3450; border-radius: 4px; padding: 0 4px; }
+  .tema { font-size: .68rem; font-weight: 600; color: var(--neon); background: rgba(168,85,247,.12); border-radius: 4px; padding: 0 5px; }
 
   .noticia.grande { flex-direction: column; padding: 0; }
   .noticia.grande > img, .noticia.grande .sinimg { width: 100%; height: auto; aspect-ratio: 16/9; border-radius: 0; }
@@ -67,16 +87,21 @@
   .aviso { text-align: center; color: var(--sub); padding: 40px 10px; }
 
   /* ---- vista de lectura ---- */
-  #lector header { display: flex; align-items: center; gap: 10px; }
+  #lector header { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; }
   #volver { border: 0; background: var(--panel); color: var(--txt); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
   #lector .medio-cab { flex: 1; font-weight: 600; color: var(--c); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   article { max-width: 720px; margin: 0 auto; padding: 16px 16px calc(40px + env(safe-area-inset-bottom)); }
   article h1.titular { font-size: 1.55rem; line-height: 1.22; margin: 6px 0 14px; letter-spacing: -.01em; }
-  .contenido { font-size: 1.06rem; line-height: 1.65; color: #dfe3ea; overflow-wrap: anywhere; }
+  #traducir { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 16px; padding: 8px 14px; border-radius: 999px;
+    border: 1px solid var(--acento); background: rgba(168,85,247,.12); color: #f0e6ff; font-size: .88rem; font-weight: 600; cursor: pointer;
+    box-shadow: 0 0 10px rgba(168,85,247,.25); }
+  #traducir:disabled { opacity: .7; cursor: progress; }
+  .nota-trad { font-size: .75rem; color: var(--sub); margin: -8px 0 14px; }
+  .contenido { font-size: 1.06rem; line-height: 1.65; color: #e3dfea; overflow-wrap: anywhere; }
   .contenido img { display: block; max-width: 100%; height: auto; margin: 16px auto; border-radius: 10px; background: var(--panel2); }
   .contenido figure { margin: 16px 0; }
   .contenido figcaption { font-size: .82rem; color: var(--sub); margin-top: -8px; }
-  .contenido a { color: #a993ff; text-decoration: underline; text-underline-offset: 2px; }
+  .contenido a { color: #c9a5ff; text-decoration: underline; text-underline-offset: 2px; }
   .contenido h2, .contenido h3, .contenido h4 { line-height: 1.3; margin: 26px 0 8px; }
   .contenido blockquote { margin: 16px 0; padding: 4px 14px; border-left: 3px solid var(--acento); color: var(--sub); }
   .contenido table { width: 100%; border-collapse: collapse; font-size: .9rem; display: block; overflow-x: auto; }
@@ -87,7 +112,7 @@
     padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: .95rem; }
   .parcial { background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; padding: 12px 14px; margin: 20px 0;
     font-size: .92rem; color: var(--sub); }
-  .parcial a { color: #a993ff; font-weight: 600; }
+  .parcial a { color: #c9a5ff; font-weight: 600; }
   .pie { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--borde); font-size: .82rem; color: var(--sub); }
   .pie a { color: var(--sub); text-decoration: underline; }
 </style>
@@ -97,7 +122,14 @@
 <div id="portada">
   <header>
     <div class="fila">
-      <h1>Aducci <span>Game Feed</span></h1>
+      <a class="logo" href="#" aria-label="Aducci Game Feed, inicio">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#e9d5ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 15h18a9 9 0 0 1 8.8 10.9l-2 9a5 5 0 0 1-8.6 2.2L27.5 33h-7l-3.7 4.1a5 5 0 0 1-8.6-2.2l-2-9A9 9 0 0 1 15 15z"/>
+          <path d="M16 21v7M12.5 24.5h7"/>
+          <circle cx="31" cy="22.5" r="1.2" fill="#e9d5ff"/><circle cx="35" cy="26.5" r="1.2" fill="#e9d5ff"/>
+        </svg>
+        <span class="logo-texto"><span class="logo-nombre">ADUCCI</span><span class="logo-sub">GAME FEED</span></span>
+      </a>
       <div id="actualizado"></div>
     </div>
     <input id="buscar" type="search" placeholder="Buscar noticias…" autocomplete="off">
@@ -107,6 +139,10 @@
       <button data-idioma="en" aria-pressed="false">Inglés</button>
     </div>
     <nav id="chips" aria-label="Filtrar por medio"></nav>
+    <div id="secciones" role="tablist" aria-label="Sección">
+      <button role="tab" data-seccion="videojuegos" aria-selected="true">🎮 Videojuegos<span class="n" id="n-videojuegos"></span></button>
+      <button role="tab" data-seccion="otros" aria-selected="false">🎬 Otros temas<span class="n" id="n-otros"></span></button>
+    </div>
   </header>
   <main>
     <div id="lista"><div class="aviso">Cargando noticias…</div></div>
@@ -122,7 +158,7 @@
 </div>
 
 <script>
-const estado = { datos: null, fuentes: {}, idioma: "todos", medio: "todos", texto: "", scroll: 0 };
+const estado = { datos: null, fuentes: {}, idioma: "todos", medio: "todos", seccion: "videojuegos", texto: "", scroll: 0 };
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -138,6 +174,14 @@ function hace(iso) {
 }
 
 /* ---------- portada ---------- */
+function filtroBase(n) {
+  const f = estado.fuentes[n.fuente] || {};
+  const q = estado.texto.trim().toLowerCase();
+  return (estado.idioma === "todos" || f.idioma === estado.idioma) &&
+    (estado.medio === "todos" || n.fuente === estado.medio) &&
+    (!q || (n.titulo + " " + n.resumen).toLowerCase().includes(q));
+}
+
 function pintarChips() {
   const fuentes = estado.datos.fuentes.filter(f => f.ok && (estado.idioma === "todos" || f.idioma === estado.idioma));
   if (estado.medio !== "todos" && !fuentes.some(f => f.id === estado.medio)) estado.medio = "todos";
@@ -149,13 +193,11 @@ function pintarChips() {
 }
 
 function pintarLista() {
-  const q = estado.texto.trim().toLowerCase();
-  const lista = estado.datos.noticias.filter(n => {
-    const f = estado.fuentes[n.fuente] || {};
-    return (estado.idioma === "todos" || f.idioma === estado.idioma) &&
-      (estado.medio === "todos" || n.fuente === estado.medio) &&
-      (!q || (n.titulo + " " + n.resumen).toLowerCase().includes(q));
-  });
+  const base = estado.datos.noticias.filter(filtroBase);
+  const seccionDe = n => n.seccion || "videojuegos";
+  for (const s of ["videojuegos", "otros"]) $(`#n-${s}`).textContent = base.filter(n => seccionDe(n) === s).length;
+  document.querySelectorAll("#secciones button").forEach(b => b.setAttribute("aria-selected", b.dataset.seccion === estado.seccion));
+  const lista = base.filter(n => seccionDe(n) === estado.seccion);
 
   if (!lista.length) { $("#lista").innerHTML = `<div class="aviso">No hay noticias que coincidan.</div>`; return; }
 
@@ -164,10 +206,11 @@ function pintarLista() {
     const img = n.imagen
       ? `<img src="${esc(n.imagen)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=sinimg></div>'">`
       : `<div class="sinimg"></div>`;
+    const tema = n.tema ? `<span class="tema">${esc(n.tema)}</span>` : "";
     return `<a class="noticia${i === 0 ? " grande" : ""}" href="#/n/${esc(n.id)}" style="--c:${esc(f.color)}">
       ${img}
       <div class="cuerpo">
-        <div class="meta"><span class="medio">${esc(f.nombre)}</span><span class="idioma">${esc((f.idioma || "").toUpperCase())}</span>·<span>${hace(n.fecha)}</span></div>
+        <div class="meta"><span class="medio">${esc(f.nombre)}</span><span class="idioma">${esc((f.idioma || "").toUpperCase())}</span>${tema}·<span>${hace(n.fecha)}</span></div>
         <h2>${esc(n.titulo)}</h2>
         <p>${esc(n.resumen)}</p>
       </div></a>`;
@@ -182,11 +225,91 @@ $("#idiomas").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   estado.idioma = b.dataset.idioma; pintarChips(); pintarLista(); window.scrollTo({ top: 0 });
 });
+$("#secciones").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  estado.seccion = b.dataset.seccion; pintarLista(); window.scrollTo({ top: 0 });
+});
 $("#buscar").addEventListener("input", e => { estado.texto = e.target.value; pintarLista(); });
+
+/* ---------- traducción (inglés → español) ---------- */
+const TRAD_URL = "https://translate.googleapis.com/translate_a/t?client=gtx&sl=en&tl=es&format=html";
+const BLOQUES = "p, li, h2, h3, h4, blockquote, figcaption, td, th";
+
+async function traducirLote(textos) {
+  // agrupa en peticiones de ~4000 caracteres
+  const grupos = [[]]; let largo = 0;
+  for (const t of textos) {
+    if (largo + t.length > 4000 && grupos.at(-1).length) { grupos.push([]); largo = 0; }
+    grupos.at(-1).push(t); largo += t.length;
+  }
+  const res = [];
+  for (const g of grupos) {
+    const body = new URLSearchParams(); g.forEach(t => body.append("q", t));
+    const r = await fetch(TRAD_URL, { method: "POST", body });
+    if (!r.ok) throw new Error("traducción " + r.status);
+    let d = await r.json();
+    if (!Array.isArray(d)) d = [d];
+    res.push(...d.map(x => Array.isArray(x) ? x[0] : x));
+  }
+  return res;
+}
+
+// Limpia el HTML devuelto por el traductor: solo etiquetas y atributos seguros
+const ETIQ_OK = new Set(["A", "STRONG", "EM", "B", "I", "BR", "SPAN", "IMG", "SUB", "SUP", "CODE"]);
+function limpiarTraduccion(html) {
+  const t = document.createElement("template"); t.innerHTML = html;
+  t.content.querySelectorAll("*").forEach(el => {
+    if (!ETIQ_OK.has(el.tagName)) { el.replaceWith(...el.childNodes); return; }
+    for (const a of [...el.attributes]) {
+      const ok = ["href", "src", "alt", "target", "rel", "loading", "referrerpolicy"].includes(a.name);
+      if (!ok || /^\s*javascript:/i.test(a.value)) el.removeAttribute(a.name);
+    }
+  });
+  return t.innerHTML;
+}
+
+function cacheTrad(id, valor) {
+  try {
+    const c = JSON.parse(localStorage.getItem("trad") || "{}");
+    if (valor === undefined) return c[id];
+    c[id] = valor;
+    const ids = Object.keys(c); if (ids.length > 40) delete c[ids[0]];
+    localStorage.setItem("trad", JSON.stringify(c));
+  } catch { return undefined; }
+}
+
+async function alternarTraduccion() {
+  const boton = $("#traducir"), art = estado.articulo;
+  const cont = $(".contenido"), tit = $(".titular");
+  if (estado.traducido) {               // volver al original
+    tit.textContent = art.titulo; cont.innerHTML = art.html;
+    estado.traducido = false; boton.textContent = "🌐 Traducir al español"; $(".nota-trad").hidden = true;
+    return;
+  }
+  boton.disabled = true; boton.textContent = "Traduciendo…";
+  try {
+    let t = cacheTrad(art.id);
+    if (!t) {
+      const bloques = [...cont.querySelectorAll(BLOQUES)].filter(b => !b.querySelector(BLOQUES) && b.textContent.trim());
+      const trad = await traducirLote([esc(art.titulo), ...bloques.map(b => b.innerHTML)]);
+      bloques.forEach((b, i) => { if (trad[i + 1]) b.innerHTML = limpiarTraduccion(trad[i + 1]); });
+      const tmp = document.createElement("textarea"); tmp.innerHTML = trad[0] || art.titulo;
+      t = { titulo: tmp.value, html: cont.innerHTML };
+      cacheTrad(art.id, t);
+    }
+    tit.textContent = t.titulo; cont.innerHTML = t.html;
+    estado.traducido = true; boton.textContent = "↩ Ver original en inglés"; $(".nota-trad").hidden = false;
+  } catch (e) {
+    cont.innerHTML = art.html;
+    boton.textContent = "No se pudo traducir. Reintentar";
+  } finally {
+    boton.disabled = false;
+  }
+}
 
 /* ---------- lector ---------- */
 async function abrirArticulo(id) {
-  estado.scroll = window.scrollY;
+  estado.scroll = window.scrollY; estado.traducido = false;
   $("#portada").hidden = true; $("#lector").hidden = false;
   window.scrollTo({ top: 0 });
   const resumen = estado.datos?.noticias.find(n => n.id === id);
@@ -201,20 +324,28 @@ async function abrirArticulo(id) {
     if (!r.ok) throw new Error(r.status);
     const a = await r.json();
     if (location.hash !== `#/n/${id}`) return; // el usuario ya ha vuelto
+    estado.articulo = a;
     const f = estado.fuentes[a.fuente] || f0;
     $("#lector-medio").textContent = f.nombre || "";
     $("#lector-medio").style.setProperty("--c", f.color || "");
+    const botonTrad = f.idioma === "en"
+      ? `<button id="traducir" type="button">🌐 Traducir al español</button>
+         <div class="nota-trad" hidden>Traducción automática de Google</div>` : "";
     $("#articulo").innerHTML = `
       <div class="meta"><span class="medio" style="--c:${esc(f.color)}">${esc(f.nombre)}</span>·<span>${hace(a.fecha)}</span></div>
       <h1 class="titular">${esc(a.titulo)}</h1>
+      ${botonTrad}
       <div class="contenido">${a.html}</div>
       ${a.parcial ? `<div class="parcial">Este medio solo ofrece un extracto. <a href="${esc(a.enlace)}" target="_blank" rel="noopener">Leer la noticia completa en ${esc(f.nombre)}</a></div>` : ""}
       <div class="pie">Fuente: ${esc(f.nombre)} · <a href="${esc(a.enlace)}" target="_blank" rel="noopener">artículo original</a></div>`;
-    document.querySelectorAll(".contenido img").forEach(img => img.addEventListener("error", () => img.remove()));
+    $("#traducir")?.addEventListener("click", alternarTraduccion);
   } catch {
     $("#articulo").innerHTML = `<div class="aviso">No se ha podido cargar el artículo.</div>`;
   }
 }
+
+// imágenes rotas del artículo: se quitan
+$("#articulo").addEventListener("error", e => { if (e.target.tagName === "IMG") e.target.remove(); }, true);
 
 function cerrarArticulo() {
   $("#lector").hidden = true; $("#portada").hidden = false;
