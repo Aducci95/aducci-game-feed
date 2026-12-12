@@ -1,0 +1,27 @@
+{
+  "noticias_por_medio": 10,
+  "fuentes": [
+    { "id": "3djuegos",      "idioma": "es", "nombre": "3DJuegos",        "color": "#e4002b", "web": "https://www.3djuegos.com",          "feed": "https://www.3djuegos.com/feedburner.xml" },
+    { "id": "vandal",        "idioma": "es", "nombre": "Vandal",          "color": "#f39c12", "web": "https://vandal.elespanol.com",      "feed": "https://vandal.elespanol.com/xml.cgi" },
+    { "id": "eurogamer",     "idioma": "es", "nombre": "Eurogamer",       "color": "#2f80ed", "web": "https://www.eurogamer.es",          "feed": "https://www.eurogamer.es/feed" },
+    { "id": "ign-es",        "idioma": "es", "nombre": "IGN España",      "color": "#bf1313", "web": "https://es.ign.com",                "feed": "https://es.ign.com/feed.xml" },
+    { "id": "hobbyconsolas", "idioma": "es", "nombre": "HobbyConsolas",   "color": "#00a8e1", "web": "https://www.hobbyconsolas.com",     "feed": "https://www.hobbyconsolas.com/rss" },
+    { "id": "vidaextra",     "idioma": "es", "nombre": "Vida Extra",      "color": "#27ae60", "web": "https://www.vidaextra.com",         "feed": "https://www.vidaextra.com/feedburner.xml" },
+    { "id": "areajugones",   "idioma": "es", "nombre": "Areajugones",     "color": "#9b59b6", "web": "https://areajugones.sport.es",      "feed": "https://areajugones.sport.es/feed/" },
+    { "id": "xataka",        "idioma": "es", "nombre": "Xataka",          "color": "#16a085", "web": "https://www.xataka.com",            "feed": "https://www.xataka.com/tag/videojuegos/rss2.xml" },
+    { "id": "nintenderos",   "idioma": "es", "nombre": "Nintenderos",     "color": "#e60012", "web": "https://www.nintenderos.com",       "feed": "https://www.nintenderos.com/feed/" },
+
+    { "id": "ign",           "idioma": "en", "nombre": "IGN",             "color": "#ff3d3d", "web": "https://www.ign.com",               "feed": "https://feeds.feedburner.com/ign/all" },
+    { "id": "polygon",       "idioma": "en", "nombre": "Polygon",         "color": "#ff2a8a", "web": "https://www.polygon.com",           "feed": "https://www.polygon.com/rss/index.xml" },
+    { "id": "kotaku",        "idioma": "en", "nombre": "Kotaku",          "color": "#f7a400", "web": "https://kotaku.com",                "feed": "https://kotaku.com/rss" },
+    { "id": "pcgamer",       "idioma": "en", "nombre": "PC Gamer",        "color": "#d32f2f", "web": "https://www.pcgamer.com",           "feed": "https://www.pcgamer.com/rss/" },
+    { "id": "eurogamer-en",  "idioma": "en", "nombre": "Eurogamer.net",   "color": "#4a90e2", "web": "https://www.eurogamer.net",         "feed": "https://www.eurogamer.net/feed" },
+    { "id": "theverge",      "idioma": "en", "nombre": "The Verge",       "color": "#7b61ff", "web": "https://www.theverge.com",          "feed": "https://www.theverge.com/rss/games/index.xml" },
+    { "id": "vgc",           "idioma": "en", "nombre": "VGC",             "color": "#00b894", "web": "https://www.videogameschronicle.com","feed": "https://www.videogameschronicle.com/feed/" },
+    { "id": "rps",           "idioma": "en", "nombre": "Rock Paper Shotgun", "color": "#e17055", "web": "https://www.rockpapershotgun.com", "feed": "https://www.rockpapershotgun.com/feed" },
+    { "id": "gameinformer",  "idioma": "en", "nombre": "Game Informer",   "color": "#c0392b", "web": "https://www.gameinformer.com",       "feed": "https://www.gameinformer.com/news.xml" },
+    { "id": "destructoid",   "idioma": "en", "nombre": "Destructoid",     "color": "#e84393", "web": "https://www.destructoid.com",       "feed": "https://www.destructoid.com/feed/" },
+    { "id": "pushsquare",    "idioma": "en", "nombre": "Push Square",     "color": "#0070d1", "web": "https://www.pushsquare.com",        "feed": "https://www.pushsquare.com/feeds/latest" },
+    { "id": "nintendolife",  "idioma": "en", "nombre": "Nintendo Life",   "color": "#e60012", "web": "https://www.nintendolife.com",      "feed": "https://www.nintendolife.com/feeds/latest" }
+  ]
+}
